@@ -24,11 +24,12 @@ spec:
     spec:
       terminationGracePeriodSeconds: 60
 
-    securityContext:
-      seccompProfile:
-        type: RuntimeDefault
-      fsGroup: 70
-      fsGroupChangePolicy: OnRootMismatch
+      # Pod-level security settings
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+        fsGroup: 70
+        fsGroupChangePolicy: OnRootMismatch
 
       containers:
         - name: postgres
