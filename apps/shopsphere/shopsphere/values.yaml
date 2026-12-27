@@ -1,0 +1,100 @@
+global:
+  imagePullPolicy: IfNotPresent
+
+backend:
+  replicaCount: 2
+
+  image:
+    repository: public.ecr.aws/y3w0h4r5/shopsphere-backend
+    tag: "9"
+
+  containerPort: 8000
+
+  service:
+    type: ClusterIP
+    port: 8000
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+  probes:
+    startup:
+      path: /api/v1/health
+      periodSeconds: 5
+      failureThreshold: 30
+
+    readiness:
+      path: /api/v1/health/ready
+      periodSeconds: 10
+
+    liveness:
+      path: /api/v1/health
+      periodSeconds: 20
+
+frontend:
+  replicaCount: 2
+
+  image:
+    repository: public.ecr.aws/y3w0h4r5/shopsphere-frontend
+    tag: "9"
+
+  containerPort: 8080
+
+  service:
+    type: ClusterIP
+    port: 80
+
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 256Mi
+
+  probes:
+    readiness:
+      path: /
+      periodSeconds: 10
+
+    liveness:
+      path: /
+      periodSeconds: 20
+
+postgres:
+  image: postgres:16-alpine
+  storage: 2Gi
+  storageClass: standard
+  port: 5432
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+namespace: shopsphere
+
+autoscaling:
+  backend:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 70
+
+  frontend:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 70
+
+ingress:
+  enabled: true
+  className: nginx
+  host: shopsphere.local

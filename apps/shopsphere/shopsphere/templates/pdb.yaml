@@ -1,0 +1,21 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ .Release.Name }}-backend-pdb
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: shopsphere
+      component: backend
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ .Release.Name }}-frontend-pdb
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: shopsphere
+      component: frontend
