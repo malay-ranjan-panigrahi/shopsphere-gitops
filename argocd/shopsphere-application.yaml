@@ -1,0 +1,38 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+
+metadata:
+  name: shopsphere
+  namespace: argocd
+
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/malay-ranjan-panigrahi/shopsphere-gitops.git
+    targetRevision: main
+    path: apps/shopsphere/shopsphere
+
+    helm:
+      releaseName: shopsphere
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: shopsphere
+
+  # Let Argo CD manage deployments automatically after Git changes.
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+
+    syncOptions:
+      - CreateNamespace=false
+      - RespectIgnoreDifferences=true
+
+  # Allow HPA to control replica counts without Argo CD reverting them.
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      jsonPointers:
+        - /spec/replicas
