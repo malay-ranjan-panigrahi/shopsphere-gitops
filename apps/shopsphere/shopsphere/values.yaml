@@ -6,7 +6,7 @@ backend:
 
   image:
     repository: public.ecr.aws/y3w0h4r5/shopsphere-backend
-    tag: "13"
+    tag: "14"
 
   containerPort: 8000
 
@@ -41,7 +41,7 @@ frontend:
 
   image:
     repository: public.ecr.aws/y3w0h4r5/shopsphere-frontend
-    tag: "13"
+    tag: "14"
 
   containerPort: 8080
 
