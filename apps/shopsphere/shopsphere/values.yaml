@@ -24,16 +24,16 @@ backend:
 
   probes:
     startup:
-      path: /api/v1/health
+      path: /health
       periodSeconds: 5
       failureThreshold: 30
 
     readiness:
-      path: /api/v1/health/ready
+      path: /health/db
       periodSeconds: 10
 
     liveness:
-      path: /api/v1/health
+      path: /health
       periodSeconds: 20
 
 frontend:
